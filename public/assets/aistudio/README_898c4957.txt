@@ -1,0 +1,18 @@
+RECLMD UG® website (standalone copy)
+
+FILES
+  index.html   the whole website
+  images/      product photos
+
+PUT IT ONLINE (free, no coding)
+Option A: Netlify Drop. Go to app.netlify.com/drop, drag this whole folder in. You get a link straight away.
+Option B: Cloudflare Pages. Create a project, choose "Upload assets", upload this folder.
+Then add your own domain (for example reclmdug.com) in the host's "Domains" settings and follow their steps at your domain registrar.
+
+ADDING A PRODUCT
+Photos go in the images/ folder. Open index.html in a text editor, find the line starting
+<script type="application/json" id="data"
+and add an item inside "products":[ ... ] like this:
+{"id":"p20","name":"Product name","cat":"category","price":75000,"sizes":"S–XL","img":"images/your-photo.jpg"}
+Separate items with commas. Use "img":null for no photo. A new category appears in the sidebar by itself.
+Re-upload the folder to your host after each change, or send me the details and I will update the files.

@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An apparel, footwear, jersey, or fragrance piece in the RECLMD UG catalog.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display title of the piece."
+        },
+        "cat": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Product category slug (e.g. jeans, club jerseys, fragrance)."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in Ugandan Shillings (UGX)."
+        },
+        "sizes": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Available sizes or garment measurements."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Concise editorial notes on fabric, fit, and condition."
+        },
+        "img": {
+          "type": "string",
+          "maxLength": 700000,
+          "description": "Asset path, HTTPS image URL, or compressed image data URL."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_stock", "limited", "sold_out"],
+          "description": "Current inventory availability state."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the store owner who created the listing."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["name", "cat", "price", "sizes", "description", "img", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order or claim request submitted from the RECLMD UG bag.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Customer full name."
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30,
+          "description": "Customer WhatsApp or mobile number."
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Delivery location or neighborhood."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cod", "mobile_money", "whatsapp"],
+          "description": "Selected payment method."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of line items (max 20)."
+        },
+        "totalUgx": {
+          "type": "number",
+          "description": "Order total in UGX."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "dispatched", "delivered", "cancelled"],
+          "description": "Fulfillment status."
+        },
+        "customerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Authenticated user UID if signed in, or 'guest'."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["customerName", "customerPhone", "deliveryAddress", "paymentMethod", "items", "totalUgx", "status", "customerUid", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storefront hero, categories, story, and contact/delivery settings managed by store admins.",
+      "type": "object",
+      "properties": {
+        "heroImg": {
+          "type": "string",
+          "maxLength": 700000,
+          "description": "Main hero campaign image URL or compressed image data URL."
+        },
+        "heroTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "aboutTitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "aboutBody": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 25
+        },
+        "storeEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "freeDeliveryThreshold": {
+          "type": "number"
+        },
+        "categories": {
+          "type": "array",
+          "description": "Ordered list of storefront categories (max 30)."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who updated storefront settings."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "heroImg",
+        "heroTitle",
+        "heroSubtitle",
+        "aboutTitle",
+        "aboutBody",
+        "whatsappNumber",
+        "storeEmail",
+        "deliveryFee",
+        "freeDeliveryThreshold",
+        "categories",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Store administrator authorization record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog products managed exclusively by store admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII, readable only by store admins or the authenticated customer who placed the order."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Publicly readable storefront appearance, categories, and contact settings managed exclusively by store admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Authorized store owner UIDs."
+    }
+  }
+}

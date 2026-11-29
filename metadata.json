@@ -1,0 +1,8 @@
+{
+  "name": "RECLMD UG®",
+  "description": "Reclaimed streetwear, denim, football jerseys, and small-run fragrance curated in Uganda. Claim what’s yours.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

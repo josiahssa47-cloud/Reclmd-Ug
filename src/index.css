@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-display: "Unbounded", sans-serif;
+    --font-body: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0a0a0a;
+    color: #efe8d8;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #efe8d8;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes reclmd-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.reclmd-marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: reclmd-marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reclmd-marquee-track {
+    animation: none;
+  }
+}

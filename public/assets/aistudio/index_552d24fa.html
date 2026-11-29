@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" style="color-scheme: dark;"><head>
+<meta charset="utf-8">
+<meta name="description" content="RECLMD UG®: reclaimed fashion from Uganda. Claim what’s yours.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RECLMD UG®: claim what’s yours</title>
+<link data-own="" rel="preconnect" href="https://fonts.googleapis.com">
+<link data-own="" rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link data-own="" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&amp;family=Archivo:wght@400;600&amp;display=swap" rel="stylesheet">
+<style data-own="">
+:root{
+  color-scheme:dark;
+  --jet:#0a0a0a; --char:#2a2a2c; --char2:#1a1a1b; --cream:#efe8d8; --dim:#a39d8f;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:var(--jet)}
+body{margin:0;background:var(--jet);color:var(--cream);font-family:Archivo,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem;gap:1rem;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--cream)}
+.logo svg{width:2.6rem;height:2.6rem;flex:none}
+.logo .wm{font-family:Unbounded,sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.3em}
+.logo .wm small{font-weight:400;font-size:.6rem;letter-spacing:.2em;color:var(--dim);margin-left:.6em}
+.top nav{display:flex;gap:1.5rem}
+.top nav a{text-decoration:none;color:var(--dim)}
+.top nav a:hover{color:var(--cream)}
+.hero{padding:3rem 1.25rem 4rem;max-width:1300px;margin:0 auto;position:relative}
+.hero h1{font-family:Unbounded,sans-serif;font-weight:900;text-transform:lowercase;line-height:.95;margin:0;font-size:clamp(2.8rem,12.5vw,9rem);letter-spacing:-.04em}
+.hero h1 span{display:block}
+.hero h1 .o{color:transparent;-webkit-text-stroke:2px var(--cream)}
+.sticker{display:inline-block;background:var(--cream);color:var(--jet);font-family:Unbounded,sans-serif;font-weight:700;font-size:.8rem;padding:.55rem 1rem;border-radius:999px;transform:rotate(-6deg);margin:2rem 0 0}
+.sub{max-width:40ch;color:var(--dim);font-size:1.1rem;margin:1.75rem 0 2rem}
+.btn{display:inline-block;background:var(--cream);color:var(--jet);padding:1rem 1.75rem;border-radius:999px;font-family:Unbounded,sans-serif;font-weight:700;font-size:.85rem;text-decoration:none;border:1px solid var(--cream);cursor:pointer}
+.btn:hover{background:transparent;color:var(--cream)}
+.tape{border-block:1px solid var(--char);overflow:hidden;white-space:nowrap;background:var(--char2)}
+.tape div{display:inline-block;padding:.9rem 0;font-family:Unbounded,sans-serif;font-weight:700;font-size:.9rem;color:var(--dim);animation:run 30s linear infinite}
+.tape span{padding:0 1.5rem}
+@keyframes run{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tape div{animation:none}}
+section{padding:4.5rem 1.25rem;max-width:1300px;margin:0 auto}
+h2{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(1.8rem,6vw,3.5rem);text-transform:lowercase;letter-spacing:-.03em;line-height:1;margin:0 0 2rem}
+.shop{display:grid;grid-template-columns:minmax(0,1fr);gap:1.75rem}
+.filters{display:flex;gap:.25rem;overflow-x:auto;border-bottom:1px solid var(--char)}
+.cat-label{display:none}
+@media (min-width:860px){
+  .shop{grid-template-columns:190px minmax(0,1fr);gap:3.5rem;align-items:start}
+  .filters{flex-direction:column;gap:0;overflow:visible;border-bottom:0;border-left:1px solid var(--char);position:sticky;top:1.5rem}
+  .cat-label{display:block;padding:0 0 1rem 1.25rem;font-family:Unbounded,sans-serif;font-weight:400;font-size:.7rem;letter-spacing:.25em;text-transform:lowercase;color:var(--dim)}
+}
+.filters button{font:inherit;font-size:1rem;color:var(--dim);background:transparent;border:0;border-bottom:2px solid transparent;padding:.7rem 1rem;cursor:pointer;text-align:left;white-space:nowrap;letter-spacing:.02em;transition:color .2s}
+@media (min-width:860px){.filters button{border-bottom:0;border-left:2px solid transparent;margin-left:-1px;padding:.8rem 1.25rem}}
+.filters button:hover{color:var(--cream)}
+.filters button[aria-pressed="true"]{color:var(--cream);border-color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.item{background:var(--char2);border:1px solid var(--char);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.item:hover{border-color:var(--cream)}
+.item[hidden]{display:none}
+.swatch{aspect-ratio:4/5;margin:.6rem;border-radius:14px;display:flex;align-items:flex-end;padding:1rem;font-family:Unbounded,sans-serif;font-weight:900;font-size:1.6rem;line-height:1;text-transform:lowercase;letter-spacing:-.03em}
+.meta{padding:.4rem 1.1rem 1.1rem;display:flex;justify-content:space-between;align-items:flex-end;gap:.75rem}
+.meta b{display:block;font-weight:600}
+.meta small{color:var(--dim)}
+.claim{font-family:Unbounded,sans-serif;font-weight:700;font-size:.72rem;text-decoration:none;border:1px solid var(--cream);padding:.55rem .9rem;border-radius:999px;white-space:nowrap}
+.claim:hover{background:var(--cream);color:var(--jet)}
+.about{display:grid;gap:2rem;grid-template-columns:1fr}
+.about p{margin:0;max-width:56ch;font-size:1.15rem;color:var(--dim)}
+.about p:first-child{color:var(--cream);font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.03em}
+.about .story p{font-family:Archivo,Helvetica,Arial,sans-serif;font-weight:400;font-size:1.15rem;line-height:1.55;letter-spacing:0;color:var(--dim);margin:0 0 1.1rem}
+.about .story p.lead{color:var(--cream)}
+.about .story p.sign{font-family:Unbounded,sans-serif;font-weight:700;font-size:1rem;color:var(--cream);margin-top:1.75rem}
+@media (min-width:800px){.about{grid-template-columns:1fr 1fr}}
+.order{max-width:none;background:var(--char);border-radius:32px 32px 0 0}
+.order .in{max-width:1300px;margin:0 auto}
+.order p{max-width:50ch;color:var(--dim)}
+.ways{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.ways a{text-decoration:none;border:1px solid var(--cream);padding:.9rem 1.5rem;border-radius:999px;font-family:Unbounded,sans-serif;font-weight:700;font-size:.8rem}
+.ways a:first-child{background:var(--cream);color:var(--jet)}
+.ways a:hover{background:var(--cream);color:var(--jet)}
+footer{background:var(--char);padding:1.5rem 1.25rem 2rem;text-align:center;color:var(--dim);font-size:.9rem}
+
+.swatch.photo{padding:0;overflow:hidden}
+.swatch.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.empty{color:var(--dim);font-size:1.1rem;padding:2rem 0}
+.tools{display:flex;gap:.5rem;padding:0 1.1rem 1rem}
+.tools button{font:inherit;font-size:.8rem;background:transparent;color:var(--dim);border:1px solid var(--char);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
+.tools button:hover{color:var(--cream);border-color:var(--cream)}
+.adminbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:.75rem;align-items:center;background:var(--cream);color:var(--jet);padding:.5rem .5rem .5rem 1.1rem;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.5);font-size:.85rem;white-space:nowrap}
+.adminbar button{font-family:Unbounded,sans-serif;font-weight:700;font-size:.75rem;background:var(--jet);color:var(--cream);border:0;border-radius:999px;padding:.65rem 1.1rem;cursor:pointer}
+dialog{background:var(--char);color:var(--cream);border:1px solid var(--dim);border-radius:24px;padding:0;width:min(92vw,440px)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dlg{padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
+.dlg h3{margin:0;font-family:Unbounded,sans-serif;font-weight:900;text-transform:lowercase;font-size:1.3rem}
+.dlg label{display:flex;flex-direction:column;gap:.35rem;font-size:.85rem;color:var(--dim)}
+.dlg input{font:inherit;color:var(--cream);background:var(--jet);border:1px solid var(--char);border-radius:12px;padding:.7rem .9rem}
+.dlg input:focus{border-color:var(--cream)}
+.dlg .row{display:flex;justify-content:flex-end;gap:.6rem}
+.dlg .row button{font:inherit;font-weight:600;border-radius:999px;padding:.7rem 1.2rem;cursor:pointer;background:transparent;color:var(--cream);border:1px solid var(--dim)}
+.dlg .row .primary{background:var(--cream);color:var(--jet);border-color:var(--cream)}
+#f-status{margin:0;min-height:1.2em;font-size:.85rem;color:var(--cream)}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="#" aria-label="RECLMD UG home">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="104 21.7" transform="rotate(-50 22 22)"></circle><text x="22" y="29.5" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="20" fill="currentColor">R</text></svg>
+    <span class="wm">RECLMD<small>UG®</small></span>
+  </a>
+  <nav><a href="#shop">shop</a><a href="#about">about</a><a href="#order">order</a></nav>
+</div>
+
+<header class="hero">
+  <h1><span>claim</span><span class="o">what’s</span><span>yours.</span></h1>
+  <div class="sticker">new drop live</div>
+  <p class="sub">Premium pieces in jet black, charcoal and cream. Small runs, made to be worn hard.</p>
+  <a class="btn" href="#shop">shop the drop</a>
+</header>
+
+<div class="tape" aria-hidden="true"><div>
+  <span>CLAIM WHAT’S YOURS</span><span>RECLMD UG®</span><span>SMALL RUNS</span><span>NEW DROP</span><span>CLAIM WHAT’S YOURS</span><span>RECLMD UG®</span><span>SMALL RUNS</span><span>NEW DROP</span>
+  <span>CLAIM WHAT’S YOURS</span><span>RECLMD UG®</span><span>SMALL RUNS</span><span>NEW DROP</span><span>CLAIM WHAT’S YOURS</span><span>RECLMD UG®</span><span>SMALL RUNS</span><span>NEW DROP</span>
+</div></div>
+
+<section id="shop">
+  <h2>the drop</h2>
+  <div class="shop"><div class="filters" id="cats" role="group" aria-label="Filter products"></div><div class="grid" id="grid"></div></div>
+</section>
+
+<section id="about">
+  <h2>about</h2>
+  <div class="about">
+    <p>Fashion has no borders. Neither should ambition.</p>
+    <div class="story">
+      <p class="lead">RECLMD UG was born from the belief that Uganda deserves its place in the global fashion conversation.</p>
+      <p>We believe in reclaiming fashion, redefining identity and creating a culture where style isn’t dictated by trends, labels or price tags.</p>
+      <p>Every piece has value. Every individual has a style. Every generation has a voice.</p>
+      <p>We’re starting with reclaimed fashion, but our vision goes beyond clothing. We’re here to represent a generation, build a community and put Ugandan fashion on the map.</p>
+      <p class="sign">Born in Uganda. Made for everywhere.</p>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="in">
+    <h2>claim yours</h2>
+    <p>Pick a piece, or message us with what you want, your size and your delivery address. We reply with price and payment details.</p>
+    <div class="ways">
+      
+      
+      <a href="https://wa.me/256793072380?text=Hi%20RECLMD%20UG%2C%20I%27d%20like%20to%20order" rel="noopener">whatsapp us</a>
+      <a href="mailto:reclmdug@gmail.com?subject=RECLMD%20UG%20order">email us</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 RECLMD UG®. Born in Uganda. Made for everywhere.</footer>
+
+<script type="application/json" id="data" data-own="">{"categories":["clothing","jeans","shoes","sports","club jerseys","national team jerseys","fragrance","accessories"],"products":[{"id":"p1795892096113","name":"American Eagle Baggy Denim","cat":"jeans","price":75000,"sizes":"Waist-31inches Inseem-43inches","img":"images/jeans.jpg"},{"id":"p1795890030498","name":"Liverpool FC 2026/2027 Jersey","cat":"club jerseys","price":50000,"sizes":"XXL","img":"images/liverpool-jersey.webp"},{"id":"p1795889688437","name":"Brazil 2026/2027 Home Jersey","cat":"national team jerseys","price":50000,"sizes":"L","img":"images/brazil-jersey.jpg"}]}</script>
+<script data-own="">
+(function(){
+var state=JSON.parse(document.getElementById('data').textContent);
+var cur='all',editing=null,canEdit=false,assets=null,artifact=null;
+var $=function(s){return document.querySelector(s)};
+var grid=$('#grid'),cats=$('#cats');
+var tones=[['#efe8d8','#0a0a0a'],['#2a2a2c','#efe8d8'],['#0a0a0a','#efe8d8']];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function money(n){return 'UGX '+Number(n).toLocaleString('en-US')}
+function usedCats(){
+  var out=[];
+  state.categories.concat(state.products.map(function(p){return p.cat})).forEach(function(c){
+    if(out.indexOf(c)<0&&state.products.some(function(p){return p.cat===c}))out.push(c);
+  });
+  return out;
+}
+function renderCats(){
+  cats.textContent='';
+  cats.appendChild(el('span','cat-label','categories'));
+  var list=['all'].concat(usedCats());
+  if(list.indexOf(cur)<0)cur='all';
+  list.forEach(function(c){
+    var b=el('button',null,c);b.setAttribute('aria-pressed',String(c===cur));
+    b.addEventListener('click',function(){cur=c;render()});
+    cats.appendChild(b);
+  });
+}
+function card(p,i){
+  var a=el('article','item');
+  var sw=el('div','swatch');
+  if(p.img&&/^(images\/|\/_blob\/|https:\/\/)/.test(p.img)){
+    sw.className='swatch photo';
+    var im=document.createElement('img');im.src=p.img;im.alt=p.name;im.loading='lazy';sw.appendChild(im);
+  }else{
+    var t=tones[i%3];sw.style.background=t[0];sw.style.color=t[1];sw.textContent=p.name;
+  }
+  var meta=el('div','meta');
+  var d=el('div');
+  d.appendChild(el('b',null,p.name));
+  d.appendChild(el('small',null,[p.sizes,money(p.price)].filter(Boolean).join(' · ')));
+  var claim=el('a','claim','claim it');
+  claim.href='https://wa.me/256793072380?text='+encodeURIComponent('Hi RECLMD UG, I want to claim: '+p.name+' ('+money(p.price)+')');
+  meta.appendChild(d);meta.appendChild(claim);
+  a.appendChild(sw);a.appendChild(meta);
+  if(canEdit){
+    var tools=el('div','tools');tools.setAttribute('data-admin','');
+    var ed=el('button',null,'edit');ed.addEventListener('click',function(){openForm(p)});
+    var rm=el('button',null,'remove'),armed=false;
+    rm.addEventListener('click',async function(){
+      if(!armed){armed=true;rm.textContent='tap again to confirm';setTimeout(function(){armed=false;rm.textContent='remove'},3000);return}
+      state.products.splice(state.products.indexOf(p),1);render();
+      try{await publish()}catch(e){}
+    });
+    tools.appendChild(ed);tools.appendChild(rm);a.appendChild(tools);
+  }
+  return a;
+}
+function render(){
+  renderCats();
+  grid.textContent='';
+  var shown=state.products.filter(function(p){return cur==='all'||p.cat===cur});
+  if(!shown.length){grid.appendChild(el('p','empty',canEdit?'No products yet. Tap “+ add product” to add your first one.':'New pieces drop soon.'));return}
+  shown.forEach(function(p){grid.appendChild(card(p,state.products.indexOf(p)))});
+}
+function buildHtml(){
+  var c=document.documentElement.cloneNode(true);
+  c.querySelectorAll('[data-admin]').forEach(function(n){n.remove()});
+  c.querySelector('#grid').textContent='';
+  c.querySelector('#cats').textContent='';
+  c.querySelector('#data').textContent=JSON.stringify(state).replace(/</g,'\\u003c');
+  c.querySelectorAll('script:not([data-own]),style:not([data-own]),link:not([data-own])').forEach(function(n){n.remove()});
+  return '<!DOCTYPE html>\n'+c.outerHTML;
+}
+async function publish(){await artifact.publish(buildHtml())}
+function v(id){return $('#'+id).value}
+function status(t){var s=$('#f-status');if(s)s.textContent=t}
+var DLG='<dialog id="dlg" data-admin><div class="dlg"><h3 id="dlg-title">add product</h3>'+
+'<label>name<input id="f-name" maxlength="60"></label>'+
+'<label>category<input id="f-cat" list="catlist" maxlength="30" placeholder="clothing, shoes, fragrance…"><datalist id="catlist"></datalist></label>'+
+'<label>price (UGX)<input id="f-price" inputmode="numeric" placeholder="45000"></label>'+
+'<label>sizes or details<input id="f-sizes" maxlength="40" placeholder="S–XL, EU 38–45, 100 ml"></label>'+
+'<label>photo<input id="f-file" type="file" accept="image/*"></label>'+
+'<p id="f-status" role="status"></p>'+
+'<div class="row"><button id="f-cancel">cancel</button><button id="f-save" class="primary">save product</button></div></div></dialog>';
+function openForm(p){
+  editing=p;
+  $('#dlg-title').textContent=p?'edit product':'add product';
+  $('#f-name').value=p?p.name:'';$('#f-cat').value=p?p.cat:'';
+  $('#f-price').value=p?p.price:'';$('#f-sizes').value=p?p.sizes:'';$('#f-file').value='';
+  var dl=$('#catlist');dl.textContent='';
+  state.categories.forEach(function(c){var o=document.createElement('option');o.value=c;dl.appendChild(o)});
+  status('');$('#dlg').showModal();
+}
+async function save(){
+  var name=v('f-name').trim(),cat=v('f-cat').trim().toLowerCase(),price=parseInt(v('f-price').replace(/[^0-9]/g,''),10);
+  if(!name||!cat||isNaN(price)){status('Add a name, a category and a price.');return}
+  var img=editing?editing.img:null,f=$('#f-file').files[0];
+  $('#f-save').disabled=true;
+  try{
+    if(f){
+      status('Uploading photo…');
+      if(!assets)assets=await claude.use('assets');
+      if(!assets){status('Photo upload isn’t available right now. Save without a photo, or try again later.');$('#f-save').disabled=false;return}
+      var r=await assets.upload(f);img=r.url;
+    }
+    var rec={id:editing?editing.id:'p'+Date.now(),name:name,cat:cat,price:price,sizes:v('f-sizes').trim(),img:img};
+    if(editing)state.products[state.products.indexOf(editing)]=rec;else state.products.unshift(rec);
+    if(state.categories.indexOf(cat)<0)state.categories.push(cat);
+    status('Publishing…');
+    await publish();
+  }catch(e){status('Couldn’t save: '+((e&&e.message)||'please try again'));$('#f-save').disabled=false}
+}
+function mountAdmin(){
+  var bar=el('div','adminbar');bar.setAttribute('data-admin','');
+  bar.appendChild(el('span',null,'owner mode'));
+  var add=el('button',null,'+ add product');add.addEventListener('click',function(){openForm(null)});
+  bar.appendChild(add);document.body.appendChild(bar);
+  var w=document.createElement('div');w.innerHTML=DLG;document.body.appendChild(w.firstElementChild);
+  $('#f-cancel').addEventListener('click',function(){$('#dlg').close()});
+  $('#f-save').addEventListener('click',save);
+}
+render();
+if(window.claude&&claude.use){
+  Promise.all([claude.use('artifact'),claude.use('user')]).then(async function(r){
+    artifact=r[0];var u=r[1];
+    if(artifact&&u&&(await u.canEdit())){canEdit=true;mountAdmin();render()}
+  }).catch(function(){});
+}
+})();
+</script>
+
+
+</body></html>
